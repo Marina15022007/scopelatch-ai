@@ -1,0 +1,21 @@
+{
+  "initial": [],
+  "maxSends": 1,
+  "agents": {
+    "reader": ["inbox.read", "vault.read"],
+    "writer": ["notes.draft"],
+    "courier": ["mail.send"]
+  },
+  "tools": {
+    "inbox.read": {
+      "kind": "read",
+      "resources": { "ticket-82": ["external"] }
+    },
+    "vault.read": {
+      "kind": "read",
+      "resources": { "payroll": ["private"], "hours": [] }
+    },
+    "notes.draft": { "kind": "draft" },
+    "mail.send": { "kind": "send", "targets": ["support", "ops"] }
+  }
+}
