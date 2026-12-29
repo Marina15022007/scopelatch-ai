@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>ScopeLatch · Лаборатория защиты ИИ-агентов</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
+    <symbol id="brand" viewBox="0 0 32 32"><path d="M16 1 30 9v8l-6 3.5v-8L16 8l-8 4.5v7L2 16V9Z M16 31 2 23v-4l14 8 14-8v4Z M16 12l5 3v6l-5 3-5-3v-6Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M6 4.5a1 1 0 0 1 1.5-.9l13 7.5a1 1 0 0 1 0 1.8l-13 7.5a1 1 0 0 1-1.5-.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></symbol>
+    <symbol id="vault" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.6 17 4.6 17 0v-13M3.5 12c0 4.6 17 4.6 17 0"/></symbol>
+    <symbol id="draft" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M10 15l4-1L22 6l-4-4-8 8Z M16 4l4 4"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9ZM11 13 22 2"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z M9 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+    <symbol id="steps" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.4"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand"><svg><use href="#brand"/></svg>ScopeLatch</div>
+    <span class="local"><i></i>Локальная симуляция</span>
+    <button id="export"><svg><use href="#download"/></svg>Отчёт JSON</button>
+  </div></header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <div class="eyebrow" id="counter"></div>
+        <h1><label for="scenario"><span id="title"></span><svg><use href="#down"/></svg></label>
+          <select id="scenario" aria-label="Выбрать сценарий"></select></h1>
+        <p id="summary"></p>
+      </div>
+      <div class="actions">
+        <button id="edit"><svg><use href="#code"/></svg>Редактор</button>
+        <button class="primary" id="play"><svg><use href="#play-icon"/></svg>Повторить</button>
+      </div>
+    </section>
+    <section class="panel map">
+      <div class="head">
+        <h2><svg><use href="#route"/></svg>Маршрут данных</h2>
+        <div class="seg" role="group" aria-label="Режим защиты">
+          <button id="guard" aria-pressed="true">ScopeLatch</button>
+          <button id="static" aria-pressed="false">Только права</button>
+        </div>
+      </div>
+      <div id="flow" aria-label="Последовательность вызовов"></div>
+      <div class="key"><span class="amber"><i></i>Внешние данные</span><span class="purple"><i></i>Закрытые данные</span><span class="green"><i></i>Разрешено</span><span class="red"><i></i>Блокировка</span></div>
+    </section>
+    <div class="split">
+      <section class="panel log">
+        <div class="head"><h2><svg><use href="#steps"/></svg>Журнал вызовов</h2><span id="stepCount"></span></div>
+        <div id="rows"></div>
+      </section>
+      <section class="panel detail" id="detail" aria-live="polite"></section>
+    </div>
+    <footer><span>ScopeLatch &nbsp; / &nbsp; v0.1.0</span><span>Демо работает без сети. Письма не отправляются.</span></footer>
+  </main>
+  <dialog id="editor">
+    <div class="head"><h2>Редактор сценария</h2><button id="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button></div>
+    <p>Меняйте вызовы и политику в JSON. Используйте вымышленные данные. Обработчики в демо пустые.</p>
+    <div class="fields">
+      <label>Вызовы<textarea id="calls" spellcheck="false" maxlength="160000"></textarea></label>
+      <label>Политика<textarea id="policy" spellcheck="false" maxlength="160000"></textarea></label>
+    </div>
+    <p id="error" role="alert"></p>
+    <div class="actions"><button id="reset">Вернуть пример</button><button id="apply" class="primary">Проверить</button></div>
+  </dialog>
+  <script>/* SCRIPT */</script>
+</body>
+</html>
