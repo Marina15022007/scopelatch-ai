@@ -4,13 +4,15 @@
 
 **Что произойдёт, если один ИИ-агент прочитает закрытый документ, а отправить письмо попросит другого?** ScopeLatch сохраняет метки источников для всей задачи и проверяет каждый вызов перед передачей инструменту. Даже разрешённый адресат не получит письмо из задачи с закрытыми данными.
 
-[Скачать демо](https://github.com/Marina15022007/scopelatch-ai/raw/refs/heads/main/index.html) · [Пример интеграции](examples/host.js) · [Модель угроз](docs/threat-model.md) · [Тесты](test/)
+**[Открыть демо онлайн](https://marina15022007.github.io/scopelatch-ai/)** · [Скачать HTML](https://github.com/Marina15022007/scopelatch-ai/raw/refs/heads/main/index.html) · [Пример интеграции](examples/host.js) · [Модель угроз](docs/threat-model.md) · [Тесты](test/)
+
+[![Проверка сборки и тестов](https://github.com/Marina15022007/scopelatch-ai/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Marina15022007/scopelatch-ai/actions/workflows/check.yml)
 
 > **English** · A dependency-free JavaScript policy gate for multi-agent workflows. It tracks data exposure across workers, enforces per-task send limits and binds human review to immutable arguments. The offline lab replays the same calls with and without source tracking.
 
 ## Попробовать за минуту
 
-Скачайте [index.html](index.html) через **Download raw file** и откройте в браузере. Внутри пять вымышленных сценариев, редактор JSON и тот же модуль проверки, что используется в Node.js. Для демо не нужны сервер, ключи или подключение модели.
+Откройте [лабораторию](https://marina15022007.github.io/scopelatch-ai/) или скачайте [index.html](index.html) через **Download raw file** для работы без сети. Внутри пять вымышленных сценариев, редактор JSON и тот же модуль проверки, что используется в Node.js. Для демо не нужны сервер, ключи или подключение модели.
 
 1. В «Утечке через письмо» нажмите **Повторить**. На втором шаге агент читает ведомость зарплат. На четвёртом другой агент пытается отправить ответ в разрешённую службу поддержки.
 2. Переключите режим на **Только права**. Роль, аргументы, адресат и бюджет проходят проверку. Верните **ScopeLatch** и увидите блокировку `PRIVATE_CONTEXT`. Нажмите **Закрытые · шаг 02**, чтобы найти источник ограничения.
